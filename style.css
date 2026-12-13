@@ -1711,6 +1711,12 @@ footer {
     line-height: 1.6;
 }
 
+.reg-card p {
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
+}
+
 .reg-card ul {
     list-style: none;
     padding-left: 0;
@@ -1720,6 +1726,9 @@ footer {
     position: relative;
     padding-left: 20px;
     margin-bottom: 8px;
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
 }
 
 .reg-card ul li::before {
@@ -1773,8 +1782,11 @@ footer {
     padding-top: 15px;
     font-size: 0.85rem;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 8px;
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
 }
 
 .btn-back {
@@ -2295,4 +2307,11 @@ footer {
 .devnapp-link:hover {
     color: #38bdf8 !important; /* Sky Blue */
     text-shadow: 0 0 8px rgba(56, 189, 248, 0.7), 0 0 15px rgba(56, 189, 248, 0.4);
+}
+
+/* Clean French text justification without awkward word gaps */
+.text-justify {
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
 }
