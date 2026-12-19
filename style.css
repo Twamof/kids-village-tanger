@@ -1620,10 +1620,19 @@ footer {
     transform: translateY(0);
 }
 
-/* Ensure hero is always visible */
-#home.reveal-on-scroll {
+/* Ensure hero / top sections are always visible on every page */
+#home.reveal-on-scroll,
+section:first-of-type.reveal-on-scroll,
+.book-section.reveal-on-scroll,
+.reg-hero.reveal-on-scroll {
     opacity: 1 !important;
     transform: none !important;
+}
+
+/* Offset anchor jumps below the fixed navbar across all pages */
+section[id],
+#Tarifs {
+    scroll-margin-top: 110px;
 }
 
 /* ── REGULATIONS PAGE SPECIFIC ── */

@@ -306,24 +306,75 @@ document.addEventListener('DOMContentLoaded', () => {
     // ─────────────────────────────────────────────
     // 4. SCROLL REVEAL — fade-in sections on scroll
     // ─────────────────────────────────────────────
-    const observerOptions = {
-        threshold: 0.12,
-        rootMargin: '0px 0px -40px 0px'
+    const sections = Array.from(document.querySelectorAll('section'));
+
+    const revealSection = (section, observer) => {
+        if (!section) return;
+        section.classList.add('revealed');
+        if (observer) observer.unobserve(section);
     };
 
-    const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('revealed');
-                revealObserver.unobserve(entry.target);
+    const revealHashTarget = (hash, observer) => {
+        if (!hash || hash === '#') return;
+        const id = hash.startsWith('#') ? hash.slice(1) : hash;
+        const target = document.getElementById(id);
+        if (!target) return;
+        const parentSection = target.tagName === 'SECTION' ? target : target.closest('section');
+        if (parentSection) revealSection(parentSection, observer);
+    };
+
+    if ('IntersectionObserver' in window) {
+        const observerOptions = {
+            threshold: 0,
+            rootMargin: '0px 0px 80px 0px'
+        };
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    revealSection(entry.target, revealObserver);
+                }
+            });
+        }, observerOptions);
+
+        const revealInViewport = () => {
+            const vh = window.innerHeight || document.documentElement.clientHeight;
+            sections.forEach(section => {
+                if (section.classList.contains('revealed')) return;
+                const rect = section.getBoundingClientRect();
+                if (rect.top < vh + 80 && rect.bottom > 0) {
+                    revealSection(section, revealObserver);
+                }
+            });
+        };
+
+        sections.forEach((section, index) => {
+            section.classList.add('reveal-on-scroll');
+            if (index === 0) {
+                revealSection(section);
+            } else {
+                revealObserver.observe(section);
             }
         });
-    }, observerOptions);
 
-    document.querySelectorAll('section').forEach(section => {
-        section.classList.add('reveal-on-scroll');
-        revealObserver.observe(section);
-    });
+        revealInViewport();
+        revealHashTarget(window.location.hash, revealObserver);
+
+        window.addEventListener('scroll', revealInViewport, { passive: true });
+        window.addEventListener('resize', revealInViewport, { passive: true });
+        window.addEventListener('hashchange', () => {
+            revealHashTarget(window.location.hash, revealObserver);
+            revealInViewport();
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', () => {
+                revealHashTarget(link.getAttribute('href'), revealObserver);
+            });
+        });
+    } else {
+        sections.forEach(section => section.classList.add('revealed'));
+    }
 
     // ─────────────────────────────────────────────
     // 5. ANIMATED COLLAGE
